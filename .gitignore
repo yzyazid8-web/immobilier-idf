@@ -1,0 +1,10 @@
+﻿.venv/
+models/
+data/raw/
+data/processed/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+node_modules/
+frontend/build/
