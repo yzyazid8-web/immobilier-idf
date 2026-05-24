@@ -24,3 +24,25 @@ export const checkHealth = async () => {
   const response = await api.get('/health');
   return response.data;
 };
+
+// Géocoder une commune via l'API adresse data.gouv.fr
+export const geocodeCommune = async (nomCommune) => {
+  const response = await axios.get(
+    'https://api-adresse.data.gouv.fr/search/',
+    {
+      params: {
+        q: nomCommune,
+        type: 'municipality',
+        limit: 1,
+      },
+    }
+  );
+
+  const features = response.data.features;
+  if (features.length === 0) {
+    throw new Error(`Commune non trouvée : ${nomCommune}`);
+  }
+
+  const [longitude, latitude] = features[0].geometry.coordinates;
+  return { latitude, longitude };
+};
