@@ -24,6 +24,7 @@ class PredictionRequest(BaseModel):
 
 class PredictionResponse(BaseModel):
     """Résultat de l'estimation"""
+<<<<<<< HEAD
     prix_m2_estime:     float
     prix_total_estime:  float
     intervalle_bas:     float
@@ -31,6 +32,15 @@ class PredictionResponse(BaseModel):
     commune:            str
     surface:            float
     fiabilite:          str
+=======
+    prix_m2_estime:    float
+    prix_total_estime: float
+    intervalle_bas:    float
+    intervalle_haut:   float
+    commune:           str
+    surface:           float
+    fiabilite:         str
+>>>>>>> feature/frontend
 
 
 class HealthResponse(BaseModel):

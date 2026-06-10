@@ -31,9 +31,10 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
+    allow_credentials=False,
 )
 
 
@@ -76,8 +77,13 @@ def predict(request: PredictionRequest):
         "prix_median_commune":       prix_med_commune,
         "distance_centre_km":        float(commune_info["distance_centre_km"]),
         "arrondissement":            int(commune_info["arrondissement"]),
+<<<<<<< HEAD
         "latitude":                  float(commune_info["latitude"]),   # ← automatique
         "longitude":                 float(commune_info["longitude"]),  # ← automatique
+=======
+        "latitude":                  float(commune_info["latitude"]),
+        "longitude":                 float(commune_info["longitude"]),
+>>>>>>> feature/frontend
         "surface_reelle_bati":       request.surface_reelle_bati,
         "nombre_pieces_principales": request.nombre_pieces_principales,
         "ratio_pieces_surface":      request.nombre_pieces_principales / request.surface_reelle_bati,
